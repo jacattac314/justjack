@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JustJack - GitHub Repository Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JustJack</h1>
+            <p class="subtitle">GitHub Repository Manager</p>
+        </header>
+
+        <section id="auth-section" class="card">
+            <h2>Authentication</h2>
+            <p>Enter your GitHub Personal Access Token to get started. Your token needs these scopes: <code>repo</code>, <code>delete_repo</code>, <code>admin:org</code></p>
+            <div class="form-group">
+                <label for="github-token">GitHub Token:</label>
+                <input type="password" id="github-token" placeholder="ghp_xxxxxxxxxxxx">
+                <button id="connect-btn" class="btn btn-primary">Connect</button>
+            </div>
+            <div id="user-info" class="hidden">
+                <span id="user-avatar"></span>
+                <span id="user-name"></span>
+                <button id="disconnect-btn" class="btn btn-secondary">Disconnect</button>
+            </div>
+        </section>
+
+        <section id="create-repo-section" class="card hidden">
+            <h2>Create New Repository</h2>
+            <form id="create-repo-form">
+                <div class="form-group">
+                    <label for="repo-name">Repository Name:</label>
+                    <input type="text" id="repo-name" required placeholder="my-awesome-project">
+                </div>
+                <div class="form-group">
+                    <label for="repo-description">Description:</label>
+                    <input type="text" id="repo-description" placeholder="A brief description">
+                </div>
+                <div class="form-group">
+                    <label for="repo-visibility">Visibility:</label>
+                    <select id="repo-visibility">
+                        <option value="public">Public</option>
+                        <option value="private">Private</option>
+                    </select>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="repo-readme"> Initialize with README
+                    </label>
+                    <label>
+                        <input type="checkbox" id="repo-gitignore"> Add .gitignore
+                    </label>
+                    <label>
+                        <input type="checkbox" id="repo-license"> Add License (MIT)
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Repository</button>
+            </form>
+        </section>
+
+        <section id="repos-section" class="card hidden">
+            <h2>Your Repositories</h2>
+            <div class="toolbar">
+                <input type="text" id="repo-search" placeholder="Search repositories...">
+                <button id="refresh-repos" class="btn btn-secondary">Refresh</button>
+            </div>
+            <div id="repos-list"></div>
+        </section>
+
+        <section id="repo-details-section" class="card hidden">
+            <h2>Repository Settings</h2>
+            <div id="repo-details"></div>
+        </section>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
